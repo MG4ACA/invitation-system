@@ -27,7 +27,7 @@
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 60);
-  const guest = rawGuest || 'Antony Paul Family';
+  const guest = rawGuest || 'Anthony Paul Family';
   $('#guestName').textContent = guest;
   $('#envName').textContent = guest;
   document.title = rawGuest ? `You're invited, ${guest} — 25 Years Party` : document.title;
@@ -47,6 +47,15 @@
     [663, 303, 58, 'r'],
     [470, 420, 82, 'r'],
   ];
+
+  const AGENDA_BALLS = [
+    [281, 148, 45, 'r'],
+    [768, 178, 32, 'k'],
+    [428, 210, 42, 'k'],
+    [178, 195, 54, 'k'],
+    [620, 180, 72, 'r'],
+  ];
+
   const DRESS_CODE_BALLS = [
     [270, 200, 48, 'r'],
     [495, 208, 43, 'k'],
@@ -56,13 +65,19 @@
     [615, 312, 50, 'r'],
     [810, 458, 67, 'r'],
   ];
-  function baublesSVG(dressCode = false) {
+  function baublesSVG(type = 'default') {
     const id = 'b' + ++uid;
-    const ballsToRender = dressCode ? DRESS_CODE_BALLS : BALLS;
-    const redStops = dressCode
+    let ballsToRender = BALLS;
+    if (type === 'dress') ballsToRender = DRESS_CODE_BALLS;
+    else if (type === 'agenda') ballsToRender = AGENDA_BALLS;
+
+    const isDressCode = type === 'dress';
+    const isAgenda = type === 'agenda';
+
+    const redStops = isDressCode
       ? '<stop offset="0%" stop-color="#f33a42"/><stop offset="28%" stop-color="#df1827"/><stop offset="62%" stop-color="#a80d1a"/><stop offset="88%" stop-color="#720914"/><stop offset="100%" stop-color="#38070c"/>'
       : '<stop offset="0%" stop-color="#ff525d"/><stop offset="28%" stop-color="#f01e2c"/><stop offset="60%" stop-color="#cc0f1e"/><stop offset="85%" stop-color="#990b16"/><stop offset="100%" stop-color="#55050c"/>';
-    const darkStops = dressCode
+    const darkStops = isDressCode
       ? '<stop offset="0%" stop-color="#59453e"/><stop offset="55%" stop-color="#302522"/><stop offset="100%" stop-color="#100e0e"/>'
       : '<stop offset="0" stop-color="#4a413b"/><stop offset=".55" stop-color="#241f1c"/><stop offset="1" stop-color="#0c0b0a"/>';
     const defs = `<defs>
@@ -71,31 +86,33 @@
       <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#8a6a25"/><stop offset=".5" stop-color="#f3dc9a"/><stop offset="1" stop-color="#8a6a25"/></linearGradient>
       <filter id="${id}f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4" result="n"/>
         <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .6  0 0 0 9 -5.6" result="s"/><feComposite in="s" in2="SourceAlpha" operator="in"/></filter>
-      <filter id="${id}s" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="${dressCode ? 12 : 14}" stdDeviation="${dressCode ? 12 : 10}" flood-color="#000" flood-opacity="${dressCode ? 0.72 : 0.6}"/></filter></defs>`;
+      <filter id="${id}s" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="${isDressCode ? 12 : 14}" stdDeviation="${isDressCode ? 12 : 10}" flood-color="#000" flood-opacity="${isDressCode ? 0.72 : 0.6}"/></filter></defs>`;
     const balls = ballsToRender
       .map(
         ([x, y, r, c], i) => `<g class="bauble" data-x="${x}" data-i="${i}">
       <line x1="${x}" y1="0" x2="${x}" y2="${y - r - 12}" stroke="#b79a54" stroke-width="1.6"/>
       <rect x="${x - 9}" y="${y - r - 14}" width="18" height="14" rx="2" fill="url(#${id}g)"/>
       <circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}${c})" filter="url(#${id}s)"/>
-      <circle cx="${x}" cy="${y}" r="${r}" fill="#fff" filter="url(#${id}f)" opacity="${dressCode ? (c === 'r' ? 0.78 : 0.58) : c === 'r' ? 0.85 : 0.5}"/>
-      <ellipse cx="${x - r * 0.32}" cy="${y - r * 0.36}" rx="${r * 0.24}" ry="${r * 0.14}" fill="#fff" opacity="${dressCode ? (c === 'r' ? 0.16 : 0.08) : c === 'r' ? 0.35 : 0.12}" transform="rotate(-35 ${x - r * 0.32} ${y - r * 0.36})"/>
-      ${c === 'r' && !dressCode ? `<circle cx="${x - r * 0.3}" cy="${y - r * 0.34}" r="${r * 0.11}" fill="#fff" opacity=".55"/>` : ''}
+      <circle cx="${x}" cy="${y}" r="${r}" fill="#fff" filter="url(#${id}f)" opacity="${isDressCode ? (c === 'r' ? 0.78 : 0.58) : c === 'r' ? 0.85 : 0.5}"/>
+      <ellipse cx="${x - r * 0.32}" cy="${y - r * 0.36}" rx="${r * 0.24}" ry="${r * 0.14}" fill="#fff" opacity="${isDressCode ? (c === 'r' ? 0.16 : 0.08) : c === 'r' ? 0.35 : 0.12}" transform="rotate(-35 ${x - r * 0.32} ${y - r * 0.36})"/>
+      ${c === 'r' && !isDressCode ? `<circle cx="${x - r * 0.3}" cy="${y - r * 0.34}" r="${r * 0.11}" fill="#fff" opacity=".55"/>` : ''}
     </g>`,
       )
       .join('');
     return svg(
       933,
-      dressCode ? 560 : 440,
+      isDressCode ? 560 : 440,
       defs + balls,
-      dressCode ? 'baubles-art baubles-art-dress' : 'baubles-art',
+      isDressCode ? 'baubles-art baubles-art-dress' : 'baubles-art',
     );
   }
   function mountBaubles(el) {
     const isDressCode = Boolean(el.closest('#c2'));
+    const isAgenda = Boolean(el.closest('#c3'));
+    const type = isDressCode ? 'dress' : isAgenda ? 'agenda' : 'default';
     const png = new Image();
     const wrap = document.createElement('div');
-    wrap.innerHTML = baublesSVG(isDressCode);
+    wrap.innerHTML = baublesSVG(type);
     el.appendChild(wrap.firstChild);
     png.src = 'assets/baubles-top.png';
     png.alt = '';
@@ -722,6 +739,40 @@
     }
     const dirBtn = $('#dirBtn');
     if (dirBtn) dirBtn.href = CFG.mapsDirections;
+
+    const girlsList = [
+      'H. Sarangani prathap Family',
+      'A. Sujina Mary Denver Family',
+      'k. Kaushalya Bandara Family',
+      'I. Sudarshani Suresh Kumar Family',
+      'A. Subashini Dinesh Kumar Family',
+      'pushpadarshani Solomon Family',
+      'G. Janani Ananda Kumar Family',
+      'J. Priyatharshi Vishnu Family',
+      'k. Amudha Sadha sivam Family',
+      'S. Amali Family',
+      'J. Mary Roshali Family',
+      'C. Chandrika Suresh Family',
+      'T. Dhayalini Prakash Family',
+    ];
+
+    const isGirl = girlsList.some((g) =>
+      guest.toLowerCase().includes(g.toLowerCase().split(' ')[0]),
+    );
+
+    const btnsContacts = $('.btns-contacts');
+    if (btnsContacts) {
+      if (isGirl) {
+        btnsContacts.innerHTML = `
+          <a class="btn s" href="tel:+94766921310">Contact · J. Priyatharshi</a>
+          <a class="btn s" href="tel:+94750587198">Contact · A.Subashini</a>
+        `;
+      } else {
+        btnsContacts.innerHTML = `
+          <a class="btn s" style="grid-column: span 2;" href="tel:+94777410599">RSVP · Call Raj</a>
+        `;
+      }
+    }
   }
   $('#shield').addEventListener('click', () => {
     $('#mapwrap').classList.add('live');
