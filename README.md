@@ -21,3 +21,6 @@ Open `https://<your-site>/?admin=1` to paste all guest names and copy each link.
 
 ## Edit details
 Event time, map link and QR target are in the `CFG` block at the top of `app.js`.
+
+## Deployment
+firebase deploy --only hosting
