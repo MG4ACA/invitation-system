@@ -1,0 +1,4 @@
+Bank: Sampath Bank
+Branch: Galle Super Branch
+Account Name: I V G Mithuranga
+Account Number: 103557494886

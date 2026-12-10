@@ -7,15 +7,15 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
     />
     <meta name="theme-color" content="#0d0d0d" />
-    <title>25 Years Get-together Party — You're Invited</title>
+    <title>New Year's Eve Gala — You're Invited</title>
     <meta
       name="description"
-      content="You are invited to our 25 Years Get-together party — 20 Dec 2026, Villa by the Edge, Wattala."
+      content="You are invited to the New Year's Eve Gala at Velvet Sky Rooftop Lounge, Colombo 03 — 31 Dec 2026. Sample invitation by Lumicore Labs."
     />
-    <meta property="og:title" content="You're invited — 25 Years Get-together Party" />
+    <meta property="og:title" content="You're invited — New Year's Eve Gala" />
     <meta
       property="og:description"
-      content="20 Dec 2026 · 9.00 A.M – 4.00 P.M · Villa by the Edge, Wattala"
+      content="31 Dec 2026 · 8.00 P.M – 1.00 A.M · Velvet Sky Rooftop Lounge, Colombo 03"
     />
     <meta name="robots" content="noindex" />
     <link
@@ -45,19 +45,17 @@
       <div class="scene">
         <div class="env" id="env">
           <div class="env-back"></div>
-          <!-- School logo sits on the envelope face, above flap centre -->
-          <div class="env-logo">
-            <img src="assets/sch-logo.png" alt="School logo" />
-          </div>
+          <!-- Removed VS monogram -->
+          <div class="env-logo" style="display: none"></div>
           <div class="letter" id="letter">
             <div class="mini">
               <div class="silver" style="font: 400 11px var(--f-body); letter-spacing: 0.3em">
-                WE ARE
+                YOU ARE
               </div>
               <div class="silver" style="font: 400 28px var(--f-head); letter-spacing: 0.12em">
-                INVITING
+                INVITED
               </div>
-              <div class="script" style="font-size: 34px; margin-top: 6px">Get together party</div>
+              <div class="script" style="font-size: 34px; margin-top: 6px">New Year's Eve Gala</div>
             </div>
           </div>
           <div class="pocket">
@@ -67,65 +65,57 @@
           </div>
           <div class="label">
             <small>Specially Invited</small>
-            <span id="envName">Anthony Paul Family</span>
+            <span id="envName">Valued Guest</span>
           </div>
           <div class="flap" id="flap"><div class="face front"></div></div>
           <div class="flap-edge" id="flapEdge"></div>
-          <!-- Seal: red wax disc with crest image inside -->
-          <div class="seal" id="seal">
-            <img src="assets/crest-25-years.png" alt="25 Years" class="seal-crest" />
-          </div>
+          <!-- Seal: custom VIP seal -->
+          <img src="assets/vip-seal-logo.png" alt="Seal" id="seal-img" class="seal-img" />
         </div>
       </div>
       <div id="tap">Tap to Open</div>
     </section>
 
-    <!-- ============ STAGE 2 : 3-CARD DECK ============ -->
+    <!-- ============ STAGE 2 : 5-CARD DECK ============ -->
     <main id="deck" aria-label="Invitation cards">
       <div id="track">
         <!-- Card 1 : Main invitation -->
         <section class="card" id="c1">
           <div class="sheet">
             <div class="baubles" data-baubles></div>
-            <div class="abs t-we" data-a>WE ARE</div>
-            <div class="abs t-inv silver" data-a>INVITING</div>
-            <div class="abs t-join" data-a>YOU TO JOIN OUR</div>
+            <div class="abs t-we" data-a>YOU ARE</div>
+            <div class="abs t-inv silver" data-a>INVITED</div>
+            <div class="abs t-join" data-a>TO THE ROOFTOP</div>
             <div class="crest-lockup" style="top: 38%" data-a>
-              <div class="crest-img" data-crest>
+              <div class="crest-img has-svg" data-crest>
                 <div class="fb"></div>
-                <img
-                  src="assets/crest-25-years.png"
-                  alt="25 Years"
-                  onload="this.parentNode.classList.add('has-img')"
-                />
-                <div class="shimmer"></div>
               </div>
               <div class="get">
-                Get together
+                New Year's Eve
                 <br />
-                party
+                Gala
               </div>
             </div>
             <div class="abs namerow" data-a>
-              <label>Name:</label>
-              <div class="val" id="guestName">Anthony Paul Family</div>
+              <label>Guest:</label>
+              <div class="val" id="guestName">Valued Guest</div>
             </div>
             <div class="abs info" data-a>
               <div class="dbox">
-                <span class="n">20</span>
-                <span class="th">th</span>
+                <span class="n">31</span>
+                <span class="th">st</span>
                 <span class="dy">
                   Dec
                   <br />
                   2026
                 </span>
-                <span class="tm">9.00 A.M &nbsp;|&nbsp; 4.00 P.M</span>
+                <span class="tm">8.00 P.M &nbsp;|&nbsp; 1.00 A.M</span>
               </div>
               <div class="vr"></div>
               <div class="where">
-                <b>Villa by the Edge</b>
-                <span>54, Palliyawatta Road,</span>
-                <span>Hekitta Wattala, Wattala</span>
+                <b>Velvet Sky Lounge</b>
+                <span>Level 21, Sample Tower,</span>
+                <span>Galle Road, Colombo 03</span>
               </div>
             </div>
           </div>
@@ -136,145 +126,160 @@
           <div class="sheet">
             <div class="baubles" data-baubles></div>
             <div class="crest-lockup small" style="top: 16.5%" data-a>
-              <div class="crest-img" data-crest>
+              <div class="crest-img has-svg" data-crest>
                 <div class="fb"></div>
-                <img
-                  src="assets/crest-25-years.png"
-                  alt="25 Years"
-                  onload="this.parentNode.classList.add('has-img')"
-                />
-                <div class="shimmer"></div>
               </div>
               <div class="get small">
-                Get together
+                New Year's Eve
                 <br />
-                party
+                Gala
               </div>
             </div>
             <div class="abs dc-head silver" data-a>Dress Code</div>
             <div class="dc-list" data-a>
-              <div class="dc-item">
-                <svg class="dc-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="6.5" />
-                </svg>
+              <div class="dc-item man-card">
+                <img src="assets/dress-male.png" alt="Gentleman Attire" class="dc-figure" />
+              </div>
+              <div class="dc-item middle-text">
                 <span>
-                  Man Olive Green Shirt &amp;
+                  Gentlemen: Dark Suit & Gold Accents
                   <br />
-                  White Vesti
+                  Ladies: Evening Gown in Gold or Black
                 </span>
               </div>
-              <div class="dc-item">
-                <svg class="dc-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="6.5" />
-                </svg>
-                <span>Women Red Dress</span>
+              <div class="dc-item woman-card">
+                <img src="assets/dress-female.png" alt="Ladies Attire" class="dc-figure" />
               </div>
             </div>
-            <div class="figures">
-              <img
-                src="assets/dresscode-man.png"
-                alt="Man wearing an olive green shirt and white veshti"
-              />
-              <img src="assets/dresscode-woman.png" alt="Woman wearing a red dress" />
-            </div>
             <div class="abs tag" data-a>
-              Dress in Olive Green &amp; Red
+              Dress in Black &amp; Gold
               <br />
-              Join the Celebration!
+              Ring in the New Year in Style!
             </div>
           </div>
         </section>
 
-        <!-- Card 3 : Sample agenda -->
+        <!-- Card 3 : NYE programme -->
         <section class="card" id="c3">
           <div class="sheet">
             <div class="baubles" data-baubles></div>
             <div class="agenda-header">
-              <div class="agenda-kicker" data-a>EVENT PROGRAMME</div>
-              <h2 class="agenda-title silver" data-a>A Day of Friendship, Fun &amp; Memories</h2>
-              <p class="agenda-date" data-a>20 December 2026 · 9:00 AM – 5:30 PM</p>
+              <div class="agenda-kicker" data-a>NYE PROGRAMME</div>
+              <h2 class="agenda-title silver" data-a>A Night Above the City</h2>
+              <p class="agenda-date" data-a>31 December 2026 · 8:00 PM – 1:00 AM</p>
             </div>
             <ol class="agenda-list">
               <li class="agenda-item" data-a>
-                <span class="agenda-time">9:00 AM – 9:15 AM</span>
-                <strong>Opening Ceremony</strong>
-                <span class="agenda-note">Welcome Speech – Boys | National Song – Girls</span>
+                <span class="agenda-time">8:00 PM – 8:30 PM</span>
+                <strong>Doors Open &amp; Welcome Cocktail</strong>
+                <span class="agenda-note">Sparkling welcome drink on the sky deck.</span>
               </li>
               <li class="agenda-item" data-a>
-                <span class="agenda-time">9:15 AM</span>
-                <strong>Welcome Drinks &amp; Food</strong>
-                <span class="agenda-note">Enjoy welcome refreshments and drinks together.</span>
+                <span class="agenda-time">8:30 PM – 9:30 PM</span>
+                <strong>Canapés &amp; Live Saxophone</strong>
+                <span class="agenda-note">Chef's canapé selection with live saxophone.</span>
               </li>
               <li class="agenda-item" data-a>
-                <span class="agenda-time">9:15 AM – 10:00 AM</span>
-                <strong>Photos &amp; Videos</strong>
-                <span class="agenda-note">Photography and videography session.</span>
+                <span class="agenda-time">9:30 PM – 10:00 PM</span>
+                <strong>Photo Wall &amp; Sunset Lounge</strong>
+                <span class="agenda-note">Professional photo wall and lounge seating.</span>
               </li>
               <li class="agenda-item" data-a>
-                <span class="agenda-time">10:00 AM – 10:30 AM</span>
-                <strong>Chat with Friends</strong>
-                <span class="agenda-note">Catch up and reconnect with everyone.</span>
+                <span class="agenda-time">10:00 PM – 11:00 PM</span>
+                <strong>Gala Dinner</strong>
+                <span class="agenda-note">Three-course set dinner or live buffet stations.</span>
               </li>
               <li class="agenda-item" data-a>
-                <span class="agenda-time">10:30 AM – 11:00 AM</span>
-                <strong>Kids' Games</strong>
-                <span class="agenda-note">Fun games and activities for kids.</span>
+                <span class="agenda-time">11:00 PM – 11:45 PM</span>
+                <strong>DJ Set &amp; Dance Floor</strong>
+                <span class="agenda-note">Resident DJ opens the floor.</span>
               </li>
               <li class="agenda-item" data-a>
-                <span class="agenda-time">11:00 AM – 11:30 AM</span>
-                <strong>Friends' Games &amp; Funny Time</strong>
-                <span class="agenda-note">Laughter, games, and joyful moments.</span>
+                <span class="agenda-time">11:45 PM</span>
+                <strong>Champagne Toast</strong>
+                <span class="agenda-note">A glass of champagne for every guest.</span>
               </li>
               <li class="agenda-item" data-a>
-                <span class="agenda-time">12:00 PM – 1:00 PM</span>
-                <strong>Group Dancing &amp; Singing</strong>
-                <span class="agenda-note">Music, dance, and song performances.</span>
-              </li>
-              <li class="agenda-item" data-a>
-                <span class="agenda-time">1:00 PM – 2:00 PM</span>
-                <strong>Lunch</strong>
-                <span class="agenda-note">Delicious lunch spread for all guests.</span>
-              </li>
-              <li class="agenda-item" data-a>
-                <span class="agenda-time">2:00 PM – 3:00 PM</span>
-                <strong>Free Time &amp; School Stories</strong>
+                <span class="agenda-time">12:00 AM</span>
+                <strong>Midnight Countdown</strong>
                 <span class="agenda-note">
-                  Sharing unforgettable school memories &amp; funny projector photos/videos.
+                  Ten-second countdown with city skyline fireworks view.
                 </span>
               </li>
               <li class="agenda-item" data-a>
-                <span class="agenda-time">3:00 PM – 3:30 PM</span>
-                <strong>Tea Time &amp; Light Snacks</strong>
-                <span class="agenda-note">Evening tea and light snacks.</span>
-              </li>
-              <li class="agenda-item" data-a>
-                <span class="agenda-time">3:30 PM – 4:00 PM</span>
-                <strong>Final Speech &amp; Thank You</strong>
-                <span class="agenda-note">Thank You Speech – Girls</span>
-              </li>
-              <li class="agenda-item" data-a>
-                <span class="agenda-time">4:00 PM – 5:00 PM</span>
-                <strong>Gift Distribution</strong>
-                <span class="agenda-note">Token of appreciation &amp; gifts.</span>
-              </li>
-              <li class="agenda-item" data-a>
-                <span class="agenda-time">5:00 PM – 5:30 PM</span>
-                <strong>Photo Frame Memories</strong>
-                <span class="agenda-note">
-                  Final programme photo session. Thank you for being part of our journey!
-                </span>
+                <span class="agenda-time">12:15 AM – 1:00 AM</span>
+                <strong>After-Midnight Party</strong>
+                <span class="agenda-note">Dancing, late bites and last drinks.</span>
               </li>
             </ol>
-            <div class="agenda-thanks" data-a>Thank you for being part of our special journey!</div>
-            <div class="agenda-thanks-sub" data-a>With love & gratitude</div>
+            <div class="agenda-thanks" data-a>Wishing you a bright and joyful 2027!</div>
+            <div class="agenda-thanks-sub" data-a>With love &amp; gratitude</div>
           </div>
         </section>
 
-        <!-- Card 4 : Countdown + map -->
+        <!-- Card 4 : Menu & tickets -->
         <section class="card" id="c4">
           <div class="sheet">
+            <div class="baubles" data-baubles></div>
+            <div class="mt-wrap">
+              <div class="agenda-kicker" data-a>MENU &amp; TICKETS</div>
+              <h2 class="agenda-title silver" data-a>Choose Your Experience</h2>
+
+              <div class="mt-tickets" data-a>
+                <div class="mt-row">
+                  <div class="mt-name">
+                    <b>Terrace Pass</b>
+                    <span>Standing entry · 2 welcome cocktails</span>
+                  </div>
+                  <div class="mt-price">LKR 9,500</div>
+                </div>
+                <div class="mt-row">
+                  <div class="mt-name">
+                    <b>Gala Dinner Table</b>
+                    <span>Set menu · welcome drink · champagne toast</span>
+                  </div>
+                  <div class="mt-price">LKR 18,500</div>
+                </div>
+                <div class="mt-row">
+                  <div class="mt-name">
+                    <b>Sky Booth (6 guests)</b>
+                    <span>Reserved booth · 2 bottles · dinner for 6</span>
+                  </div>
+                  <div class="mt-price">LKR 85,000</div>
+                </div>
+              </div>
+
+              <div class="mt-menu" data-a>
+                <div class="mt-menu-title">Gala Dinner Menu</div>
+                <div class="mt-course">
+                  <small>Starter</small>
+                  <span>Smoked beetroot &amp; goat cheese tartlet</span>
+                </div>
+                <div class="mt-course">
+                  <small>Main</small>
+                  <span>Herb-crusted chicken or grilled catch of the day</span>
+                </div>
+                <div class="mt-course">
+                  <small>Vegetarian</small>
+                  <span>Wild mushroom risotto with truffle oil</span>
+                </div>
+                <div class="mt-course">
+                  <small>Dessert</small>
+                  <span>Dark chocolate &amp; passion fruit cake</span>
+                </div>
+              </div>
+
+              <div class="mt-book" data-a>Limited seating · Reservations close 28 December</div>
+              <p class="mt-note" data-a>Sample pricing and menu shown for demonstration.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 5 : Countdown + map -->
+        <section class="card" id="c5">
+          <div class="sheet">
             <div class="abs c3-head silver" data-a style="top: 15%">Countdown &amp; Location</div>
-            <div class="abs c3-sub" data-a style="top: 21%">20 December 2026 · 9.00 A.M</div>
+            <div class="abs c3-sub" data-a style="top: 21%">31 December 2026 · 8.00 P.M</div>
             <div class="cd" id="cd" data-a style="top: 27%">
               <div class="box">
                 <span class="num" id="cdD">00</span>
@@ -298,25 +303,30 @@
               <br />
               Has Begun!
             </div>
-            <div class="mapwrap" id="mapwrap" data-a style="top: 39%; height: 27%">
+            <div class="mapwrap" id="mapwrap" data-a style="top: 39%; height: 25%">
               <iframe
-                title="Villa by the Edge map"
+                title="Sample venue location map, Colombo 03"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=6.9815467,79.8740649&z=16&hl=en&output=embed"
+                src="https://maps.google.com/maps?q=6.9147,79.8478&z=15&hl=en&output=embed"
               ></iframe>
               <div class="shield" id="shield">Tap map to explore</div>
             </div>
-            <div class="abs venue" data-a style="top: 68%">
-              <b>Villa by the Edge</b>
-              <span>54, Palliyawatta Road, Hekitta, Wattala</span>
+            <div class="abs venue" data-a style="top: 66%">
+              <b>Velvet Sky Lounge</b>
+              <span>Level 21, Sample Tower, Galle Road, Colombo 03</span>
             </div>
-            <div class="btns" data-a style="top: 79%">
+            <div class="btns" data-a style="top: 75%">
               <a class="btn p" id="dirBtn" target="_blank" rel="noopener">Open in Google Maps</a>
             </div>
-            <div class="btns-contacts" data-a style="top: 86.6%">
-              <a class="btn s" href="tel:+94766921310">Contact · J. Priyatharshi</a>
-              <a class="btn s" href="tel:+94750587198">Contact · A.Subashini</a>
+            <div class="btns-contacts" data-a style="top: 82.5%">
+              <a class="btn p wa" id="waBtn" target="_blank" rel="noopener">Reserve on WhatsApp</a>
+              <a class="btn s" id="callBtn" href="tel:+94725045089">Call Reservations</a>
+            </div>
+            <div class="abs credit" data-a>
+              Digital invitation by
+              <a href="https://wa.me/94725045089" target="_blank" rel="noopener">Lumicore Labs</a>
+              · 072 504 5089
             </div>
           </div>
         </section>
@@ -326,16 +336,20 @@
     <div id="dots">
       <button class="a" aria-label="Card 1: Invitation"></button>
       <button aria-label="Card 2: Dress code"></button>
-      <button aria-label="Card 3: Agenda"></button>
-      <button aria-label="Card 4: Countdown and location"></button>
+      <button aria-label="Card 3: Programme"></button>
+      <button aria-label="Card 4: Menu and tickets"></button>
+      <button aria-label="Card 5: Countdown and location"></button>
     </div>
 
     <!-- Host link generator (opens only with ?admin=1) -->
     <div id="admin" class="hidden">
       <div class="panel">
-        <h2>Host Link Generator</h2>
+        <h2>Guest Link Generator</h2>
         <p>Paste one guest or family name per line, then copy each personalised link.</p>
-        <textarea id="names" placeholder="Raj Kumar Family&#10;Nimal Perera&#10;..."></textarea>
+        <textarea
+          id="names"
+          placeholder="Mr. &amp; Mrs. Perera&#10;Nimal Fernando&#10;..."
+        ></textarea>
         <div class="bar">
           <button class="b" id="gen">Generate links</button>
           <button class="b g" id="copyAll">Copy all</button>
@@ -346,7 +360,6 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

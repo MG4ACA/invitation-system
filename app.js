@@ -1,5 +1,5 @@
 /* =========================================================
-   25 Years Get-together Invitation — app.js
+   NYE Gala Rooftop Lounge Invitation (Segment 3 demo) — app.js
    1. Config & guest personalisation
    2. Fallback artwork (SVG) — shown until your PNGs exist
    3. Ambient glitter dust (canvas)
@@ -18,19 +18,19 @@
 
   /* ---------- 1. Config & guest ---------- */
   const CFG = {
-    eventTime: '2026-12-20T09:00:00+05:30', // Sri Lanka time
-    mapsShort: 'https://maps.app.goo.gl/3Lx65NH7VHgmgTw66', // your venue link (also encoded in the QR)
-    mapsDirections: 'https://www.google.com/maps/dir/?api=1&destination=6.9815467,79.8740649',
+    eventTime: '2026-12-31T20:00:00+05:30', // Sri Lanka time
+    reserveNumber: '94725045089', // WhatsApp / phone for reservations (demo: Lumicore Labs)
+    mapsDirections: 'https://www.google.com/maps/dir/?api=1&destination=6.9147,79.8478',
   };
   const params = new URLSearchParams(location.search);
   const rawGuest = (params.get('guest') || params.get('g') || '')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 60);
-  const guest = rawGuest || 'Anthony Paul Family';
+  const guest = rawGuest || 'Valued Guest';
   $('#guestName').textContent = guest;
   $('#envName').textContent = guest;
-  document.title = rawGuest ? `You're invited, ${guest} — 25 Years Party` : document.title;
+  document.title = rawGuest ? `You're invited, ${guest} — New Year's Eve Gala` : document.title;
 
   /* ---------- 2. Fallback artwork ---------- */
   let uid = 0;
@@ -74,9 +74,7 @@
     const isDressCode = type === 'dress';
     const isAgenda = type === 'agenda';
 
-    const redStops = isDressCode
-      ? '<stop offset="0%" stop-color="#f33a42"/><stop offset="28%" stop-color="#df1827"/><stop offset="62%" stop-color="#a80d1a"/><stop offset="88%" stop-color="#720914"/><stop offset="100%" stop-color="#38070c"/>'
-      : '<stop offset="0%" stop-color="#ff525d"/><stop offset="28%" stop-color="#f01e2c"/><stop offset="60%" stop-color="#cc0f1e"/><stop offset="85%" stop-color="#990b16"/><stop offset="100%" stop-color="#55050c"/>';
+    const redStops = '<stop offset="0%" stop-color="#fff0b8"/><stop offset="28%" stop-color="#e8c36a"/><stop offset="62%" stop-color="#b88a2a"/><stop offset="88%" stop-color="#7a5712"/><stop offset="100%" stop-color="#3d2a08"/>';
     const darkStops = isDressCode
       ? '<stop offset="0%" stop-color="#59453e"/><stop offset="55%" stop-color="#302522"/><stop offset="100%" stop-color="#100e0e"/>'
       : '<stop offset="0" stop-color="#4a413b"/><stop offset=".55" stop-color="#241f1c"/><stop offset="1" stop-color="#0c0b0a"/>';
@@ -108,20 +106,11 @@
   }
   function mountBaubles(el) {
     const isDressCode = Boolean(el.closest('#c2'));
-    const isAgenda = Boolean(el.closest('#c3'));
+    const isAgenda = Boolean(el.closest('#c3, #c4'));
     const type = isDressCode ? 'dress' : isAgenda ? 'agenda' : 'default';
-    const png = new Image();
     const wrap = document.createElement('div');
     wrap.innerHTML = baublesSVG(type);
     el.appendChild(wrap.firstChild);
-    png.src = 'assets/baubles-top.png';
-    png.alt = '';
-    png.onload = () => {
-      el.innerHTML = '';
-      el.appendChild(png);
-      png.dataset.png = 1;
-      startSway(el);
-    };
     startSway(el);
   }
   function startSway(el) {
@@ -157,7 +146,7 @@
     }
   }
 
-  // "25 Years" lockup: silver crown + script + lime "Get together party"
+  // NYE lockup: silver crown + "2027" lettering
   function crestSVG() {
     const id = 'c' + ++uid;
     const defs = `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#e8e8e8"/><stop offset=".55" stop-color="#a9a9a9"/><stop offset=".75" stop-color="#f4f4f4"/><stop offset="1" stop-color="#c2c2c2"/></linearGradient>
@@ -168,16 +157,14 @@
       <rect x="182" y="124" width="176" height="16" rx="3" fill="url(#${id}s)"/>
       <path d="M270 6 L278 22 L270 34 L262 22 Z" fill="url(#${id}s)" stroke-width="2"/></g>
       <g font-family="Great Vibes, cursive" text-anchor="middle">
-      <text x="270" y="288" font-size="168" font-weight="700" fill="url(#${id}s)" stroke="#6b6b6b" stroke-width="1.5">25</text>
-      <text x="270" y="388" font-size="150" fill="url(#${id}s)" stroke="#6b6b6b" stroke-width="1.5">Years</text>
-      <path d="M60 372 C110 350 140 410 210 408 S390 410 470 392 C500 386 508 370 492 362" fill="none" stroke="url(#${id}s)" stroke-width="5" stroke-linecap="round"/>
-      <text x="270" y="526" font-size="112" fill="#8bc34a">Get together</text><text x="270" y="618" font-size="112" fill="#8bc34a">party</text></g>
+      <text x="270" y="300" font-size="170" font-weight="700" fill="url(#${id}s)" stroke="#6b6b6b" stroke-width="1.5">2027</text>
+      <path d="M130 326 C190 344 350 344 410 326" fill="none" stroke="url(#${id}s)" stroke-width="4" stroke-linecap="round"/></g>
       <g fill="#fff"><path d="M70 366 l5 -22 l5 22 l22 5 l-22 5 l-5 22 l-5 -22 l-22 -5z"/><path d="M476 276 l4 -16 l4 16 l16 4 l-16 4 l-4 16 l-4 -16 l-16 -4z" opacity=".9"/></g>`;
     const shim = `<defs><clipPath id="${id}c">${shapes}</clipPath><linearGradient id="${id}b"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-      <rect y="0" width="140" height="650" fill="url(#${id}b)" clip-path="url(#${id}c)" transform="skewX(-16)"><animate attributeName="x" dur="6.5s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.12;.55;1" values="-200;-200;700;700"/></rect>`;
+      <rect y="0" width="140" height="360" fill="url(#${id}b)" clip-path="url(#${id}c)" transform="skewX(-16)"><animate attributeName="x" dur="6.5s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.12;.55;1" values="-200;-200;700;700"/></rect>`;
     const crown = `<g filter="url(#${id}d)">${shapes}</g>`,
       txt = shim;
-    return svg(540, 650, defs + crown + txt);
+    return svg(540, 360, defs + crown + txt);
   }
 
   // Dress-code figures (stylised cut-outs)
@@ -187,12 +174,12 @@
       800,
       `
       <ellipse cx="100" cy="782" rx="34" ry="11" fill="#3a2a1f"/><ellipse cx="182" cy="782" rx="34" ry="11" fill="#3a2a1f"/>
-      <path d="M60 424 H220 L236 760 H44 Z" fill="#f6f6f4"/><path d="M44 726 H236 V760 H44 Z" fill="#6f8f5a"/><rect x="196" y="424" width="7" height="336" fill="#6f8f5a"/>
-      <path d="M100 424 L112 760 M140 424 L140 760 M172 424 L168 760" stroke="#dcdcd8" stroke-width="2" fill="none"/>
-      <path d="M78 140 H202 L238 206 L234 434 H46 L42 206 Z" fill="#7a9a63"/>
-      <path d="M78 140 L40 214 L18 336 L56 346 L84 230 Z" fill="#6f8f5a"/><path d="M202 140 L240 214 L262 336 L224 346 L196 230 Z" fill="#6f8f5a"/>
+      <path d="M60 424 H220 L236 760 H44 Z" fill="#2b2b33"/><path d="M44 726 H236 V760 H44 Z" fill="#23232b"/><rect x="196" y="424" width="7" height="336" fill="#d9b45a"/>
+      <path d="M100 424 L112 760 M140 424 L140 760 M172 424 L168 760" stroke="#44444f" stroke-width="2" fill="none"/>
+      <path d="M78 140 H202 L238 206 L234 434 H46 L42 206 Z" fill="#3b3b46"/>
+      <path d="M78 140 L40 214 L18 336 L56 346 L84 230 Z" fill="#32323c"/><path d="M202 140 L240 214 L262 336 L224 346 L196 230 Z" fill="#32323c"/>
       <circle cx="36" cy="356" r="17" fill="#c28a60"/><circle cx="244" cy="356" r="17" fill="#c28a60"/><rect x="214" y="338" width="30" height="9" rx="3" fill="#8a5a2e"/>
-      <path d="M116 138 L140 190 L164 138 Z" fill="#5f7d4d"/><path d="M140 190 V430" stroke="#5f7d4d" stroke-width="3"/>
+      <path d="M116 138 L140 190 L164 138 Z" fill="#f4f4f2"/><path d="M140 190 V430" stroke="#d9b45a" stroke-width="3"/>
       <rect x="124" y="104" width="32" height="40" fill="#c28a60"/>
       <ellipse cx="140" cy="68" rx="38" ry="46" fill="#c9966b"/><path d="M102 62 Q104 20 140 18 Q178 20 178 62 Q168 40 140 40 Q112 40 102 62Z" fill="#1d1612"/>
       <path d="M104 74 Q106 124 140 124 Q174 124 176 74 Q166 106 140 106 Q114 106 104 74Z" fill="#241a14"/>`,
@@ -204,19 +191,19 @@
       800,
       `
       <ellipse cx="116" cy="780" rx="30" ry="9" fill="#c9a24a"/><ellipse cx="196" cy="780" rx="30" ry="9" fill="#c9a24a"/>
-      <path d="M108 600 H206 L214 770 H98 Z" fill="#b30f24"/>
-      <path d="M104 146 Q156 128 208 146 L222 270 Q300 470 304 702 Q156 716 8 702 Q14 470 90 270 Z" fill="#c8102e"/>
-      <path d="M90 270 Q60 470 8 702 M222 270 Q250 470 304 702" stroke="#a50d27" stroke-width="3" fill="none"/>
-      <path d="M8 690 Q156 706 304 690 L304 704 Q156 720 8 704Z" fill="#d9b45a"/>
-      <g fill="#d9b45a"><circle cx="76" cy="520" r="9"/><circle cx="62" cy="600" r="9"/><circle cx="238" cy="540" r="9"/><circle cx="252" cy="620" r="9"/></g>
-      <path d="M118 150 Q156 176 196 150" stroke="#d9b45a" stroke-width="5" fill="none"/>
-      <path d="M104 146 L66 232 L44 360 L78 370 L106 250 Z" fill="#c8102e"/><path d="M208 146 L232 232 L240 360 L206 366 L196 250 Z" fill="#c8102e"/>
+      <path d="M108 600 H206 L214 770 H98 Z" fill="#b8913a"/>
+      <path d="M104 146 Q156 128 208 146 L222 270 Q300 470 304 702 Q156 716 8 702 Q14 470 90 270 Z" fill="#c9a24a"/>
+      <path d="M90 270 Q60 470 8 702 M222 270 Q250 470 304 702" stroke="#a07c2a" stroke-width="3" fill="none"/>
+      <path d="M8 690 Q156 706 304 690 L304 704 Q156 720 8 704Z" fill="#fff1c1"/>
+      <g fill="#fff1c1"><circle cx="76" cy="520" r="9"/><circle cx="62" cy="600" r="9"/><circle cx="238" cy="540" r="9"/><circle cx="252" cy="620" r="9"/></g>
+      <path d="M118 150 Q156 176 196 150" stroke="#fff1c1" stroke-width="5" fill="none"/>
+      <path d="M104 146 L66 232 L44 360 L78 370 L106 250 Z" fill="#c9a24a"/><path d="M208 146 L232 232 L240 360 L206 366 L196 250 Z" fill="#c9a24a"/>
       <circle cx="58" cy="376" r="15" fill="#c98f67"/><circle cx="224" cy="376" r="15" fill="#c98f67"/>
-      <path d="M200 140 Q290 200 276 420 Q268 560 262 704 L238 704 Q246 500 244 390 Q232 250 170 190Z" fill="#d11f38" opacity=".88"/>
-      <path d="M276 420 Q268 560 262 704" stroke="#d9b45a" stroke-width="5" stroke-dasharray="2 9" fill="none" stroke-linecap="round"/>
-      <rect x="142" y="112" width="28" height="38" fill="#c98f67"/><path d="M118 130 Q156 150 194 130" stroke="#d9b45a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M200 140 Q290 200 276 420 Q268 560 262 704 L238 704 Q246 500 244 390 Q232 250 170 190Z" fill="#e2c06a" opacity=".88"/>
+      <path d="M276 420 Q268 560 262 704" stroke="#fff1c1" stroke-width="5" stroke-dasharray="2 9" fill="none" stroke-linecap="round"/>
+      <rect x="142" y="112" width="28" height="38" fill="#c98f67"/><path d="M118 130 Q156 150 194 130" stroke="#fff1c1" stroke-width="7" fill="none" stroke-linecap="round"/>
       <ellipse cx="156" cy="72" rx="35" ry="44" fill="#d19a72"/><path d="M118 70 Q112 16 158 16 Q204 16 196 70 Q188 40 156 38 Q126 40 118 70Z" fill="#1b1410"/>
-      <circle cx="116" cy="94" r="7" fill="#d9b45a"/><circle cx="198" cy="94" r="7" fill="#d9b45a"/>`,
+      <circle cx="116" cy="94" r="7" fill="#fff1c1"/><circle cx="198" cy="94" r="7" fill="#fff1c1"/>`,
     );
   }
 
@@ -243,6 +230,7 @@
   function mountArt() {
     $$('[data-baubles]').forEach(mountBaubles);
     $$('[data-crest] .fb').forEach((el) => (el.innerHTML = crestSVG()));
+    $$('[data-fig]').forEach((el) => (el.innerHTML = el.dataset.fig === 'man' ? manSVG() : womanSVG()));
     $$('.sheet').forEach((sh) =>
       FLAKES.forEach(([x, y, s], i) => {
         const d = document.createElement('div');
@@ -269,8 +257,8 @@
   const DUST_COLORS = [
     '255,214,120',
     '255,236,170',
-    '140,200,90',
-    '190,230,120',
+    '232,190,100',
+    '255,226,150',
     '255,255,255',
     '230,150,90',
   ];
@@ -533,12 +521,12 @@
     }
     $('#tap').style.animation = 'none';
     gsap.to('#tap', { opacity: 0, duration: 0.6, ease: 'power2.out' });
-    const seal = $('#seal').getBoundingClientRect();
+    const seal = $('#seal-img').getBoundingClientRect();
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
     tl.to('.env-logo', { opacity: 0, duration: 0.35 }, 0)
-      .to('#seal', { scale: 1.2, duration: 0.45, ease: 'power2.out' }, 0)
+      .to('#seal-img', { scale: 1.2, duration: 0.45, ease: 'power2.out' }, 0)
       .add(() => burst($('#intro'), seal.left + seal.width / 2, seal.top + seal.height / 2), '-=.1')
-      .to('#seal', { scale: 0.3, opacity: 0, duration: 0.55, ease: 'power2.in' })
+      .to('#seal-img', { scale: 0.3, opacity: 0, duration: 0.55, ease: 'power2.in' })
       .to('#flap', { rotationX: 180, opacity: 0, duration: 1.8, ease: 'power2.inOut' }, '-=.2')
       .set('#flap', { zIndex: 1 }, '<.9')
       .to('#flapEdge', { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, '<.5')
@@ -602,7 +590,7 @@
       },
     );
     if (i === 1) {
-      const figures = $$('.figures img', card);
+      const figures = $$('.figures .fig', card);
       gsap.killTweensOf(figures);
       if (!reduce) {
         gsap.fromTo(
@@ -724,85 +712,21 @@
     $('#cdS').textContent = pad(s % 60);
   }
   function mountQR() {
-    const el = $('#qr');
-    if (el) {
-      el.href = CFG.mapsShort;
-      if (window.QRCode)
-        new QRCode(el, {
-          text: CFG.mapsShort,
-          width: 256,
-          height: 256,
-          colorDark: '#000000',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M,
-        });
-    }
     const dirBtn = $('#dirBtn');
     if (dirBtn) dirBtn.href = CFG.mapsDirections;
-
-    const girlsList = [
-      'H. Sarangani prathap Family',
-      'A. Sujina Mary Denver Family',
-      'k. Kaushalya Bandara Family',
-      'I. Sudarshani Suresh Kumar Family',
-      'A. Subashini Dinesh Kumar Family',
-      'pushpadarshani Solomon Family',
-      'G. Janani Ananda Kumar Family',
-      'J. Priyatharshi Vishnu Family',
-      'k. Amudha Sadha sivam Family',
-      'S. Amali Family',
-      'J. Mary Roshali Family',
-      'C. Chandrika Suresh Family',
-      'N. Chitrakala Kanna Family',
-      'Sridevi Satthyaseelan family',
-      'Sudarshini sivakumar family',
-      'T. Dhayalini Prakash Family',
-    ];
-
-    const isGirl = girlsList.some((g) =>
-      guest.toLowerCase().includes(g.toLowerCase().split(' ')[0]),
-    );
-
-    const btnsContacts = $('.btns-contacts');
-    if (btnsContacts) {
-      if (isGirl) {
-        btnsContacts.innerHTML = `
-          <a class="btn s" href="tel:+94766921310">Contact · J. Priyatharshi</a>
-          <a class="btn s" href="tel:+94750587198">Contact · A.Subashini</a>
-        `;
-      } else {
-        btnsContacts.innerHTML = `
-          <a class="btn s" style="grid-column: span 2;" href="tel:+94777410599">RSVP · Call Raj</a>
-        `;
-      }
+    const wa = $('#waBtn');
+    if (wa) {
+      const who = rawGuest ? ` (${rawGuest})` : '';
+      const msg = `Hi, I opened the Velvet Sky NYE Gala sample invitation${who}. I would like to reserve a table.`;
+      wa.href = `https://wa.me/${CFG.reserveNumber}?text=${encodeURIComponent(msg)}`;
     }
+    const call = $('#callBtn');
+    if (call) call.href = `tel:+${CFG.reserveNumber}`;
   }
   $('#shield').addEventListener('click', () => {
     $('#mapwrap').classList.add('live');
     $('#shield').remove();
   });
-  $$("img[src*='crest']").forEach((im) => {
-    const applyMask = () => {
-      const p = im.parentNode;
-      if (p) {
-        p.classList.add('has-img');
-        const m = p.querySelector('.shimmer');
-        if (m) {
-          m.style.webkitMaskImage = 'url(assets/crest-25-years.png)';
-          m.style.maskImage = 'url(assets/crest-25-years.png)';
-          m.style.webkitMaskSize = '100% 100%';
-          m.style.maskSize = '100% 100%';
-          m.style.webkitMaskRepeat = 'no-repeat';
-          m.style.maskRepeat = 'no-repeat';
-          m.style.webkitMaskPosition = 'center';
-          m.style.maskPosition = 'center';
-        }
-      }
-    };
-    if (im.complete) applyMask();
-    else im.addEventListener('load', applyMask);
-  });
-
   /* ---------- 8. Host link generator (?admin=1) ---------- */
   function initAdmin() {
     if (params.get('admin') !== '1') return;

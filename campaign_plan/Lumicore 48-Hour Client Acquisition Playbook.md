@@ -219,6 +219,21 @@ Day target: 30 new calls (Galle, Bentota and south coast, plus Colombo gaps), 30
 
 **Deposit message after approval.**
 
+### Ready-to-Send Bank Details Message (Copy & Paste)
+
+```text
+Glad you like the preview! 
+
+To lock in your delivery slot and start full production, please transfer the 50% advance to:
+
+Bank: Sampath Bank
+Branch: Galle Super Branch
+Account Name: I V G Mithuranga
+Account Number: 103557494886
+
+Please reply with a screenshot/slip of the transfer. Once confirmed, your 24-hour clock starts and we'll finalize all your guest-list links!
+```
+
 > "Glad you like it! To lock your slot, the 50% advance is LKR \[amount\] by bank transfer to \[bank details\]. Please send the slip here. Once received I'll start your 24-hour delivery, and the balance is due when your guest links are ready."
 
 **Scarcity must be true.** Only say "one slot" if you actually have only one slot available, because your capacity limit makes that honest.
